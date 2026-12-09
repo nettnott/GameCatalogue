@@ -6,9 +6,97 @@
       xmlns:local="clr-namespace:GameCatalogue_KP.pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="ComplaintsPage">
+      Title="Жалобы"
+      Background="{DynamicResource BgBrush}">
 
-    <Grid>
-        
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="Жалобы пользователей"
+                   Style="{StaticResource PageTitle}"
+                   FontSize="24"/>
+
+        <ListBox x:Name="ComplaintsList"
+                 Grid.Row="1"
+                 Style="{StaticResource CardListBox}"
+                 ItemContainerStyle="{StaticResource GameCard}"
+                 Margin="0 10 0 0">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="{DynamicResource BgBrush}"
+                            CornerRadius="8"
+                            Padding="12"
+                            Margin="0 0 0 8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock FontSize="16"
+                                           FontWeight="Bold"
+                                           Foreground="{DynamicResource TextBrush}">
+                                    <TextBlock.Text>
+                                        <Binding Path="GameName" StringFormat="{}Жалоба на: {0}"/>
+                                    </TextBlock.Text>
+                                </TextBlock>
+
+                                <TextBlock Text="{Binding UserName}"
+                                           Style="{StaticResource MutedText}"
+                                           Margin="0 4 0 0"/>
+
+                                <TextBlock Text="{Binding Reason}"
+                                           Foreground="{DynamicResource TextBrush}"
+                                           TextWrapping="Wrap"
+                                           Margin="0 8 0 0"/>
+
+                                <TextBlock Margin="0 4 0 0">
+                                    <TextBlock.Text>
+                                        <Binding Path="StatusName" StringFormat="{}Статус: {0}"/>
+                                    </TextBlock.Text>
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+                                            <Setter Property="FontWeight" Value="Bold"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding StatusId}" Value="2">
+                                                    <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding StatusId}" Value="3">
+                                                    <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+
+                                <TextBlock Text="{Binding CreatedAt, StringFormat={}{0:dd.MM.yyyy HH:mm}}"
+                                           Style="{StaticResource MutedText}"
+                                           Margin="0 4 0 0"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1"
+                                        Orientation="Horizontal"
+                                        VerticalAlignment="Center">
+                                <Button Content="Рассмотрена"
+                                        Style="{StaticResource MainButton}"
+                                        Margin="0 0 8 0"
+                                        Tag="{Binding Id}"
+                                        Click="ResolveComplaint_Click"/>
+                                <Button Content="Отклонить"
+                                        Style="{StaticResource SecondaryButton}"
+                                        Tag="{Binding Id}"
+                                        Click="RejectComplaint_Click"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
     </Grid>
 </Page>

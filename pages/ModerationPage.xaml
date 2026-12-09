@@ -6,9 +6,158 @@
       xmlns:local="clr-namespace:GameCatalogue_KP.pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="ModerationPage">
+      Title="Модерация"
+      Background="{DynamicResource BgBrush}">
 
-    <Grid>
-        
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="Модерация"
+                   Style="{StaticResource PageTitle}"
+                   FontSize="24"/>
+
+        <TabControl Grid.Row="1"
+                    Background="Transparent"
+                    BorderThickness="0">
+            <TabControl.Resources>
+                <Style TargetType="TabItem">
+                    <Setter Property="Padding" Value="16 8"/>
+                    <Setter Property="FontSize" Value="14"/>
+                    <Setter Property="FontFamily" Value="{DynamicResource MainFont}"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="TabItem">
+                                <Border x:Name="border"
+                                        Background="Transparent"
+                                        BorderBrush="{DynamicResource BorderBrush}"
+                                        BorderThickness="0 0 0 2"
+                                        Padding="{TemplateBinding Padding}"
+                                        Margin="0 0 10 0">
+                                    <ContentPresenter ContentSource="Header"
+                                                      HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter TargetName="border" Property="BorderBrush"
+                                                Value="{DynamicResource AccentBrush}"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </TabControl.Resources>
+
+            <!-- Модерация игр -->
+            <TabItem Header="Игры на модерации">
+                <ListBox x:Name="GamesList"
+                         Style="{StaticResource CardListBox}"
+                         ItemContainerStyle="{StaticResource GameCard}"
+                         Margin="0 10 0 0">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="{Binding Name}"
+                                               FontSize="18"
+                                               FontWeight="Bold"
+                                               Foreground="{DynamicResource TextBrush}"/>
+                                    <TextBlock Text="{Binding PublisherName}"
+                                               Style="{StaticResource MutedText}"
+                                               Margin="0 4 0 0"/>
+                                    <TextBlock Text="{Binding Description}"
+                                               Style="{StaticResource MutedText}"
+                                               TextWrapping="Wrap"
+                                               MaxHeight="60"
+                                               Margin="0 4 0 0"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1"
+                                            Orientation="Horizontal"
+                                            VerticalAlignment="Center">
+                                    <Button Content="✓ Одобрить"
+                                            Style="{StaticResource MainButton}"
+                                            Margin="0 0 8 0"
+                                            Tag="{Binding Id}"
+                                            Click="ApproveGame_Click"/>
+                                    <Button Content="✗ Отклонить"
+                                            Style="{StaticResource SecondaryButton}"
+                                            Tag="{Binding Id}"
+                                            Click="RejectGame_Click"/>
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </TabItem>
+
+            <!-- Модерация отзывов -->
+            <TabItem Header="Отзывы">
+                <ListBox x:Name="ReviewsList"
+                         Style="{StaticResource CardListBox}"
+                         ItemContainerStyle="{StaticResource GameCard}"
+                         Margin="0 10 0 0">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock FontSize="16"
+                                               FontWeight="Bold"
+                                               Foreground="{DynamicResource TextBrush}">
+                                        <TextBlock.Text>
+                                            <Binding Path="GameName" StringFormat="{}{0}"/>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                    <TextBlock Text="{Binding UserName}"
+                                               Style="{StaticResource MutedText}"
+                                               Margin="0 4 0 0"/>
+                                    <TextBlock Text="{Binding Comment}"
+                                               Foreground="{DynamicResource TextBrush}"
+                                               TextWrapping="Wrap"
+                                               Margin="0 4 0 0"/>
+                                    <TextBlock Margin="0 4 0 0">
+                                        <TextBlock.Text>
+                                            <Binding Path="Rating" StringFormat="{}Оценка: {0} ★"/>
+                                        </TextBlock.Text>
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource MutedText}"/>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1"
+                                            Orientation="Horizontal"
+                                            VerticalAlignment="Center">
+                                    <Button Content="✓ Одобрить"
+                                            Style="{StaticResource MainButton}"
+                                            Margin="0 0 8 0"
+                                            Tag="{Binding Id}"
+                                            Click="ApproveReview_Click"/>
+                                    <Button Content="✗ Отклонить"
+                                            Style="{StaticResource SecondaryButton}"
+                                            Tag="{Binding Id}"
+                                            Click="RejectReview_Click"/>
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </TabItem>
+        </TabControl>
     </Grid>
 </Page>

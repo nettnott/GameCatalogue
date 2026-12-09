@@ -6,9 +6,236 @@
       xmlns:local="clr-namespace:GameCatalogue_KP.pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="GamePage">
+      Title="Страница игры"
+      Background="{DynamicResource BgBrush}">
 
-    <Grid>
-        
-    </Grid>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Шапка игры -->
+            <Border Grid.Row="0"
+                    Background="{DynamicResource PanelBrush}"
+                    CornerRadius="12"
+                    Padding="20"
+                    Margin="0 0 0 15"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="200"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Обложка -->
+                    <Image x:Name="CoverImage"
+                           Grid.Column="0"
+                           Width="180"
+                           Height="250"
+                           Stretch="UniformToFill"
+                           HorizontalAlignment="Left"
+                           VerticalAlignment="Top"/>
+
+                    <!-- Информация -->
+                    <StackPanel Grid.Column="1" Margin="20 0 0 0">
+                        <TextBlock x:Name="TitleText"
+                                   FontSize="28"
+                                   FontWeight="Bold"
+                                   Foreground="{DynamicResource TextBrush}"
+                                   TextWrapping="Wrap"/>
+
+                        <TextBlock x:Name="PublisherText"
+                                   Style="{StaticResource MutedText}"
+                                   Margin="0 8 0 0"
+                                   FontSize="14"/>
+
+                        <TextBlock x:Name="ReleaseText"
+                                   Style="{StaticResource MutedText}"
+                                   Margin="0 4 0 0"/>
+
+                        <TextBlock x:Name="TagsText"
+                                   Style="{StaticResource MutedText}"
+                                   Margin="0 4 0 0"
+                                   TextWrapping="Wrap"/>
+
+                        <!-- Рейтинг -->
+                        <StackPanel Orientation="Horizontal" Margin="0 15 0 0">
+                            <TextBlock Text="Рейтинг: "
+                                       FontSize="16"
+                                       Foreground="{DynamicResource TextBrush}"/>
+                            <TextBlock x:Name="RatingText"
+                                       FontSize="20"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource AccentBrush}"/>
+                            <TextBlock Text=" ★"
+                                       FontSize="20"
+                                       Foreground="{DynamicResource AccentBrush}"/>
+                        </StackPanel>
+
+                        <!-- Кнопки действий -->
+                        <StackPanel Orientation="Horizontal" Margin="0 15 0 0">
+                            <Button x:Name="BtnAddReview"
+                                    Content="Оставить отзыв"
+                                    Style="{StaticResource MainButton}"
+                                    Margin="0 0 10 0"
+                                    Click="BtnAddReview_Click"/>
+
+                            <Button x:Name="BtnAddToCollection"
+                                    Content="В коллекцию"
+                                    Style="{StaticResource SecondaryButton}"
+                                    Margin="0 0 10 0"
+                                    Click="BtnAddToCollection_Click"/>
+
+                            <Button x:Name="BtnComplain"
+                                    Content="Жалоба"
+                                    Style="{StaticResource SecondaryButton}"
+                                    Click="BtnComplain_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Описание -->
+            <Border Grid.Row="1"
+                    Background="{DynamicResource PanelBrush}"
+                    CornerRadius="12"
+                    Padding="20"
+                    Margin="0 0 0 15"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="Описание"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource TextBrush}"
+                               Margin="0 0 0 10"/>
+                    <TextBlock x:Name="DescText"
+                               Foreground="{DynamicResource TextBrush}"
+                               TextWrapping="Wrap"
+                               FontSize="14"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Форма отзыва -->
+            <Border x:Name="ReviewForm"
+                    Grid.Row="2"
+                    Background="{DynamicResource PanelBrush}"
+                    CornerRadius="12"
+                    Padding="20"
+                    Margin="0 0 0 15"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1"
+                    Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="Новый отзыв"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource TextBrush}"
+                               Margin="0 0 0 10"/>
+
+                    <TextBlock Text="Оценка:"
+                               Style="{StaticResource Label}"
+                               Margin="0 0 0 4"/>
+                    <StackPanel x:Name="StarsPanel"
+                                Orientation="Horizontal"
+                                Margin="0 0 0 10">
+                        <!-- 5 кнопок-звёзд -->
+                        <Button Content="★" Tag="1" Width="40" Height="40"
+                                Style="{StaticResource SecondaryButton}"
+                                Click="Star_Click" Margin="0 0 4 0"/>
+                        <Button Content="★" Tag="2" Width="40" Height="40"
+                                Style="{StaticResource SecondaryButton}"
+                                Click="Star_Click" Margin="0 0 4 0"/>
+                        <Button Content="★" Tag="3" Width="40" Height="40"
+                                Style="{StaticResource SecondaryButton}"
+                                Click="Star_Click" Margin="0 0 4 0"/>
+                        <Button Content="★" Tag="4" Width="40" Height="40"
+                                Style="{StaticResource SecondaryButton}"
+                                Click="Star_Click" Margin="0 0 4 0"/>
+                        <Button Content="★" Tag="5" Width="40" Height="40"
+                                Style="{StaticResource SecondaryButton}"
+                                Click="Star_Click"/>
+                    </StackPanel>
+
+                    <TextBlock Text="Текст отзыва:"
+                               Style="{StaticResource Label}"
+                               Margin="0 0 0 4"/>
+                    <TextBox x:Name="ReviewTextBox"
+                             Style="{StaticResource MainTextBox}"
+                             Height="80"
+                             TextWrapping="Wrap"
+                             AcceptsReturn="True"
+                             VerticalScrollBarVisibility="Auto"/>
+
+                    <Button Content="Отправить отзыв"
+                            Style="{StaticResource MainButton}"
+                            Margin="0 15 0 0"
+                            Click="SubmitReview_Click"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Отзывы -->
+            <Border Grid.Row="3"
+                    Background="{DynamicResource PanelBrush}"
+                    CornerRadius="12"
+                    Padding="20"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="Отзывы"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource TextBrush}"
+                               Margin="0 0 0 10"/>
+
+                    <ListBox x:Name="ReviewsList"
+                             Style="{StaticResource CardListBox}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{DynamicResource BgBrush}"
+                                        CornerRadius="8"
+                                        Padding="12"
+                                        Margin="0 0 0 8">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="{Binding UserName}"
+                                                       FontWeight="Bold"
+                                                       Foreground="{DynamicResource TextBrush}"/>
+                                            <TextBlock Text="{Binding Text}"
+                                                       Foreground="{DynamicResource TextBrush}"
+                                                       TextWrapping="Wrap"
+                                                       Margin="0 4 0 0"/>
+                                            <TextBlock Text="{Binding Date, StringFormat={}{0:dd.MM.yyyy}}"
+                                                       Style="{StaticResource MutedText}"
+                                                       Margin="0 4 0 0"/>
+                                        </StackPanel>
+
+                                        <TextBlock Grid.Column="1"
+                                                   FontSize="18"
+                                                   FontWeight="Bold"
+                                                   Foreground="{DynamicResource AccentBrush}"
+                                                   VerticalAlignment="Top">
+                                            <TextBlock.Text>
+                                                <Binding Path="Rating" StringFormat="{}{0} ★"/>
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
 </Page>

@@ -6,17 +6,186 @@
       xmlns:local="clr-namespace:GameCatalogue_KP.pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="AccountPage">
+      Title="Аккаунт"
+      Background="{DynamicResource BgBrush}">
 
-    <Grid>
-        <StackPanel x:Name="SPUser" VerticalAlignment="Center" HorizontalAlignment="Center" Orientation="Vertical">
-            <Label Content="ФИО: "/>
-            <TextBlock x:Name="TBFIO"/>
-            <Label Content="Логин: "/>
-            <TextBlock x:Name="TBLogin"/>
-            <Label Content="Роль: "/>
-            <TextBlock x:Name="TBRole"/>
-            <Button x:Name="BTNChangePassword" Content="Сменить пароль" ToolTip="Нажмите, чтобы сменить пароль" Click="BTNChangePassword_Click"/>
-        </StackPanel>
-    </Grid>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Шапка профиля -->
+            <Border Grid.Row="0"
+                    Background="{DynamicResource PanelBrush}"
+                    CornerRadius="12"
+                    Padding="20"
+                    Margin="0 0 0 15"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Мой профиль"
+                                   Style="{StaticResource PageTitle}"
+                                   FontSize="24"
+                                   Margin="0 0 0 10"/>
+
+                        <TextBlock Text="Имя:"
+                                   Style="{StaticResource Label}"/>
+                        <TextBlock x:Name="NameText"
+                                   FontSize="16"
+                                   Foreground="{DynamicResource TextBrush}"
+                                   Margin="0 0 0 10"/>
+
+                        <TextBlock Text="Логин:"
+                                   Style="{StaticResource Label}"/>
+                        <TextBlock x:Name="LoginText"
+                                   FontSize="16"
+                                   Foreground="{DynamicResource TextBrush}"
+                                   Margin="0 0 0 10"/>
+
+                        <TextBlock Text="Роль:"
+                                   Style="{StaticResource Label}"/>
+                        <TextBlock x:Name="RoleText"
+                                   FontSize="16"
+                                   Foreground="{DynamicResource TextBrush}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" VerticalAlignment="Top">
+                        <Button Content="Сменить пароль"
+                                Style="{StaticResource SecondaryButton}"
+                                Margin="0 0 0 8"
+                                Click="ChangePass_Click"/>
+
+                        <Button Content="Выйти"
+                                Style="{StaticResource SecondaryButton}"
+                                Click="Logout_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Любимый жанр и издатель -->
+            <Border Grid.Row="1"
+                    Background="{DynamicResource PanelBrush}"
+                    CornerRadius="12"
+                    Padding="20"
+                    Margin="0 0 0 15"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="Предпочтения"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource TextBrush}"
+                               Margin="0 0 10 0"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Любимый жанр:"
+                                       Style="{StaticResource Label}"/>
+                            <TextBlock x:Name="FavoriteGenreText"
+                                       FontSize="16"
+                                       Foreground="{DynamicResource AccentBrush}"
+                                       FontWeight="Bold"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Любимый издатель:"
+                                       Style="{StaticResource Label}"/>
+                            <TextBlock x:Name="FavoritePublisherText"
+                                       FontSize="16"
+                                       Foreground="{DynamicResource AccentBrush}"
+                                       FontWeight="Bold"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Коллекции -->
+            <Border Grid.Row="2"
+                    Background="{DynamicResource PanelBrush}"
+                    CornerRadius="12"
+                    Padding="20"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1">
+                <StackPanel>
+                    <Grid Margin="0 0 0 15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Column="0"
+                                   Text="Мои коллекции"
+                                   FontSize="18"
+                                   FontWeight="Bold"
+                                   Foreground="{DynamicResource TextBrush}"
+                                   VerticalAlignment="Center"/>
+
+                        <Button Grid.Column="1"
+                                Content="+ Создать коллекцию"
+                                Style="{StaticResource MainButton}"
+                                Click="CreateCollection_Click"/>
+                    </Grid>
+
+                    <ListBox x:Name="CollectionsList"
+                             Style="{StaticResource CardListBox}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{DynamicResource BgBrush}"
+                                        CornerRadius="8"
+                                        Padding="12"
+                                        Margin="0 0 0 8">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="{Binding Name}"
+                                                       FontSize="16"
+                                                       FontWeight="Bold"
+                                                       Foreground="{DynamicResource TextBrush}"/>
+                                            <TextBlock Text="{Binding Description}"
+                                                       Style="{StaticResource MutedText}"
+                                                       Margin="0 4 0 0"
+                                                       TextWrapping="Wrap"/>
+                                            <TextBlock Margin="0 4 0 0">
+                                                <TextBlock.Text>
+                                                    <Binding Path="GameCount" StringFormat="{}Игр: {0}"/>
+                                                </TextBlock.Text>
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock" BasedOn="{StaticResource MutedText}"/>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </StackPanel>
+
+                                        <Button Grid.Column="1"
+                                                Content="Удалить"
+                                                Style="{StaticResource SecondaryButton}"
+                                                Tag="{Binding Id}"
+                                                Click="DeleteCollection_Click"
+                                                VerticalAlignment="Center"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
 </Page>

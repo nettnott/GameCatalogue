@@ -1,18 +1,8 @@
-﻿using GameCatalogue_KP.pages;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
-using System.Windows.Shapes;
+using GameCatalogue_KP.pages;
 
 namespace GameCatalogue_KP
 {
@@ -23,8 +13,11 @@ namespace GameCatalogue_KP
         public MainWindow()
         {
             InitializeComponent();
-            MainFrame.Navigate(new pages.LoginPage());
+            MainFrame.Navigate(new LoginPage());
+            UpdateHeader();
         }
+
+        #region Навигация
 
         private void BtnBack_Click(object sender, RoutedEventArgs e)
         {
@@ -36,6 +29,140 @@ namespace GameCatalogue_KP
         {
             BtnBack.Visibility = MainFrame.CanGoBack ? Visibility.Visible : Visibility.Collapsed;
         }
+
+        public void NavigateByRole()
+        {
+            if (Lists.currentUser == null)
+            {
+                MainFrame.Navigate(new CataloguePage());
+            }
+            else
+            {
+                string roleName = Lists.currentUser.Roles.Name ?? "Пользователь";
+                switch (roleName)
+                {
+                    case "Менеджер":
+                        MainFrame.Navigate(new ModerationPage());
+                        break;
+                    case "Издатель":
+                        MainFrame.Navigate(new MyGamesPage());
+                        break;
+                    default:
+                        MainFrame.Navigate(new CataloguePage());
+                        break;
+                }
+            }
+            UpdateHeader();
+        }
+
+        #endregion
+
+        #region Шапка и навигация по ролям
+
+        public void UpdateHeader()
+        {
+            NavPanel.Children.Clear();
+
+            if (Lists.currentUser == null)
+            {
+                AddNavButton("Каталог", Nav_Catalog_Click);
+                AddNavButton("Войти", Nav_Login_Click);
+            }
+            else
+            {
+                string roleName = Lists.currentUser.Roles.Name ?? "Пользователь";
+
+                switch (roleName)
+                {
+                    case "Менеджер":
+                        AddNavButton("Модерация игр", Nav_Moderation_Click);
+                        AddNavButton("Жалобы", Nav_Complaints_Click);
+                        break;
+
+                    case "Издатель":
+                        AddNavButton("Каталог", Nav_Catalog_Click);
+                        AddNavButton("Мои игры", Nav_MyGames_Click);
+                        AddNavButton("Добавить игру", Nav_AddGame_Click);
+                        break;
+
+                    default:
+                        AddNavButton("Каталог", Nav_Catalog_Click);
+                        AddNavButton("Аккаунт", Nav_Account_Click);
+                        break;
+                }
+
+                TextBlock nameBlock = new TextBlock
+                {
+                    Text = Lists.currentUser.Name ?? Lists.currentUser.Login,
+                    VerticalAlignment = VerticalAlignment.Center,
+                    Margin = new Thickness(12, 0, 8, 0),
+                    FontSize = 14,
+                    Foreground = (System.Windows.Media.Brush)Application.Current.FindResource("TextBrush")
+                };
+                NavPanel.Children.Add(nameBlock);
+
+                AddNavButton("Выйти", Logout_Click);
+            }
+        }
+
+        private void AddNavButton(string text, RoutedEventHandler clickHandler)
+        {
+            Button btn = new Button
+            {
+                Content = text,
+                Style = (Style)Application.Current.FindResource("SecondaryButton"),
+                Margin = new Thickness(0, 0, 8, 0)
+            };
+            btn.Click += clickHandler;
+            NavPanel.Children.Add(btn);
+        }
+
+        // Обработчики навигации
+        private void Nav_Catalog_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new CataloguePage());
+        }
+
+        private void Nav_Login_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new LoginPage());
+        }
+
+        private void Nav_Moderation_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new ModerationPage());
+        }
+
+        private void Nav_Complaints_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new ComplaintsPage());
+        }
+
+        private void Nav_MyGames_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new MyGamesPage());
+        }
+
+        private void Nav_AddGame_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new AddGamePage());
+        }
+
+        private void Nav_Account_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new AccountPage());
+        }
+
+        private void Logout_Click(object sender, RoutedEventArgs e)
+        {
+            Lists.currentUser = null;
+            MainFrame.Navigate(new LoginPage());
+            UpdateHeader();
+        }
+
+        #endregion
+
+        #region Тема
 
         private void BtnTheme_Click(object sender, RoutedEventArgs e)
         {
@@ -52,26 +179,6 @@ namespace GameCatalogue_KP
             BtnTheme.Content = _isDarkTheme ? "☀️ Светлая" : "🌙 Тёмная";
         }
 
-        private void BtnAccount_Click(object sender, RoutedEventArgs e)
-        {
-            MainFrame.Navigate(new pages.AccountPage());
-        }
-
-        private void BtnLogout_Click(object sender, RoutedEventArgs e)
-        {
-            Lists.currentUser = null;
-            MainFrame.Navigate(new pages.LoginPage());
-            UpdateHeader();
-        }
-
-        /// <summary>
-        /// Вызывать после успешного входа, чтобы показать кнопки аккаунта/выхода
-        /// </summary>
-        public void UpdateHeader()
-        {
-            bool loggedIn = Lists.currentUser != null;
-            BtnAccount.Visibility = loggedIn ? Visibility.Visible : Visibility.Collapsed;
-            BtnLogout.Visibility = loggedIn ? Visibility.Visible : Visibility.Collapsed;
-        }
+        #endregion
     }
 }

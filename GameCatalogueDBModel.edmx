@@ -27,14 +27,14 @@
         </EntityType>
         <EntityType Name="Complaints">
           <Key>
-            <PropertyRef Name="Id" />
+            <PropertyRef Name="ID" />
           </Key>
-          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="UserId" Type="int" Nullable="false" />
-          <Property Name="GameId" Type="int" />
-          <Property Name="ReviewId" Type="int" />
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserID" Type="int" Nullable="false" />
+          <Property Name="GameID" Type="int" />
+          <Property Name="ReviewID" Type="int" />
           <Property Name="Reason" Type="nvarchar" MaxLength="500" Nullable="false" />
-          <Property Name="StatusId" Type="int" Nullable="false" />
+          <Property Name="StatusID" Type="int" Nullable="false" />
           <Property Name="CreatedAt" Type="datetime" />
         </EntityType>
         <EntityType Name="DevelopmentStatuses">
@@ -135,7 +135,7 @@
               <PropertyRef Name="ID" />
             </Principal>
             <Dependent Role="Complaints">
-              <PropertyRef Name="GameId" />
+              <PropertyRef Name="GameID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -147,7 +147,7 @@
               <PropertyRef Name="ID" />
             </Principal>
             <Dependent Role="Complaints">
-              <PropertyRef Name="ReviewId" />
+              <PropertyRef Name="ReviewID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -159,7 +159,7 @@
               <PropertyRef Name="ID" />
             </Principal>
             <Dependent Role="Complaints">
-              <PropertyRef Name="UserId" />
+              <PropertyRef Name="UserID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -419,14 +419,14 @@
         </EntityType>
         <EntityType Name="Complaints">
           <Key>
-            <PropertyRef Name="Id" />
+            <PropertyRef Name="ID" />
           </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="UserId" Type="Int32" Nullable="false" />
-          <Property Name="GameId" Type="Int32" />
-          <Property Name="ReviewId" Type="Int32" />
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserID" Type="Int32" Nullable="false" />
+          <Property Name="GameID" Type="Int32" />
+          <Property Name="ReviewID" Type="Int32" />
           <Property Name="Reason" Type="String" MaxLength="500" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="StatusId" Type="Int32" Nullable="false" />
+          <Property Name="StatusID" Type="Int32" Nullable="false" />
           <Property Name="CreatedAt" Type="DateTime" Precision="3" />
           <NavigationProperty Name="Games" Relationship="Self.FK__Complaint__GameI__60A75C0F" FromRole="Complaints" ToRole="Games" />
           <NavigationProperty Name="Reviews" Relationship="Self.FK__Complaint__Revie__619B8048" FromRole="Complaints" ToRole="Reviews" />
@@ -593,7 +593,7 @@
               <PropertyRef Name="ID" />
             </Principal>
             <Dependent Role="Complaints">
-              <PropertyRef Name="GameId" />
+              <PropertyRef Name="GameID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -605,7 +605,7 @@
               <PropertyRef Name="ID" />
             </Principal>
             <Dependent Role="Complaints">
-              <PropertyRef Name="ReviewId" />
+              <PropertyRef Name="ReviewID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -617,7 +617,7 @@
               <PropertyRef Name="ID" />
             </Principal>
             <Dependent Role="Complaints">
-              <PropertyRef Name="UserId" />
+              <PropertyRef Name="UserID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -835,12 +835,12 @@
           <EntitySetMapping Name="Complaints">
             <EntityTypeMapping TypeName="GameCatalogueModel.Complaints">
               <MappingFragment StoreEntitySet="Complaints">
-                <ScalarProperty Name="Id" ColumnName="Id" />
-                <ScalarProperty Name="UserId" ColumnName="UserId" />
-                <ScalarProperty Name="GameId" ColumnName="GameId" />
-                <ScalarProperty Name="ReviewId" ColumnName="ReviewId" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="GameID" ColumnName="GameID" />
+                <ScalarProperty Name="ReviewID" ColumnName="ReviewID" />
                 <ScalarProperty Name="Reason" ColumnName="Reason" />
-                <ScalarProperty Name="StatusId" ColumnName="StatusId" />
+                <ScalarProperty Name="StatusID" ColumnName="StatusID" />
                 <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
               </MappingFragment>
             </EntityTypeMapping>

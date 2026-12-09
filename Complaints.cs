@@ -14,12 +14,12 @@ namespace GameCatalogue_KP
     
     public partial class Complaints
     {
-        public int Id { get; set; }
-        public int UserId { get; set; }
-        public Nullable<int> GameId { get; set; }
-        public Nullable<int> ReviewId { get; set; }
+        public int ID { get; set; }
+        public int UserID { get; set; }
+        public Nullable<int> GameID { get; set; }
+        public Nullable<int> ReviewID { get; set; }
         public string Reason { get; set; }
-        public int StatusId { get; set; }
+        public int StatusID { get; set; }
         public Nullable<System.DateTime> CreatedAt { get; set; }
     
         public virtual Games Games { get; set; }

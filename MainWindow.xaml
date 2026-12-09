@@ -1,10 +1,6 @@
 ﻿<Window x:Class="GameCatalogue_KP.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:GameCatalogue_KP"
-        mc:Ignorable="d"
         Title="Каталог игр"
         Height="700" Width="1100"
         WindowStartupLocation="CenterScreen"
@@ -46,26 +42,18 @@
                            Foreground="{DynamicResource TextBrush}"
                            VerticalAlignment="Center"/>
 
-                <!-- Правая часть: тема + выход -->
+                <!-- Правая часть: навигация + тема -->
                 <StackPanel Grid.Column="2" Orientation="Horizontal">
+                    <!-- Кнопки навигации (заполняются из кода) -->
+                    <StackPanel x:Name="NavPanel"
+                                Orientation="Horizontal"
+                                VerticalAlignment="Center"/>
+
                     <Button x:Name="BtnTheme"
-                            Content="🌙 Тёмная"
+                            Content="Тёмная"
                             Style="{StaticResource SecondaryButton}"
                             Click="BtnTheme_Click"
-                            Margin="0 0 8 0"/>
-
-                    <Button x:Name="BtnAccount"
-                            Content="Аккаунт"
-                            Style="{StaticResource SecondaryButton}"
-                            Click="BtnAccount_Click"
-                            Margin="0 0 8 0"
-                            Visibility="Collapsed"/>
-
-                    <Button x:Name="BtnLogout"
-                            Content="Выйти"
-                            Style="{StaticResource SecondaryButton}"
-                            Click="BtnLogout_Click"
-                            Visibility="Collapsed"/>
+                            Margin="8 0 0 0"/>
                 </StackPanel>
             </Grid>
         </Border>

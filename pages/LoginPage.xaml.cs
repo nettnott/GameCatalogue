@@ -86,5 +86,10 @@ namespace GameCatalogue_KP.pages
                 return sb.ToString();
             }
         }
+
+        private void ChangePass_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService?.Navigate(new ChangePassPage());
+        }
     }
 }
