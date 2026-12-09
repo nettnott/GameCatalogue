@@ -35,8 +35,16 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="EntityFramework">
+      <HintPath>..\UP02\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer">
+      <HintPath>..\UP02\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
     <Reference Include="System.Xml" />
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Core" />
@@ -55,6 +63,38 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="Collections.cs">
+      <DependentUpon>GameCatalogueDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DevelopmentStatuses.cs">
+      <DependentUpon>GameCatalogueDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GameCatalogueDBModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>GameCatalogueDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Games.cs">
+      <DependentUpon>GameCatalogueDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PublicationStatuses.cs">
+      <DependentUpon>GameCatalogueDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Reviews.cs">
+      <DependentUpon>GameCatalogueDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Roles.cs">
+      <DependentUpon>GameCatalogueDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sysdiagrams.cs">
+      <DependentUpon>GameCatalogueDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tags.cs">
+      <DependentUpon>GameCatalogueDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Users.cs">
+      <DependentUpon>GameCatalogueDBModel.tt</DependentUpon>
+    </Compile>
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -64,6 +104,16 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Core.cs" />
+    <Compile Include="GameCatalogueDBModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>GameCatalogueDBModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GameCatalogueDBModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>GameCatalogueDBModel.edmx</DependentUpon>
+    </Compile>
     <Compile Include="Lists.cs" />
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
@@ -179,6 +229,14 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <EntityDeploy Include="GameCatalogueDBModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>GameCatalogueDBModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="GameCatalogueDBModel.edmx.diagram">
+      <DependentUpon>GameCatalogueDBModel.edmx</DependentUpon>
+    </None>
+    <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -193,6 +251,21 @@
     <Folder Include="resources\" />
     <Folder Include="services\" />
     <Folder Include="styles\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="GameCatalogueDBModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>GameCatalogueDBModel.Context.cs</LastGenOutput>
+      <DependentUpon>GameCatalogueDBModel.edmx</DependentUpon>
+    </Content>
+    <Content Include="GameCatalogueDBModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>GameCatalogueDBModel.edmx</DependentUpon>
+      <LastGenOutput>GameCatalogueDBModel.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
