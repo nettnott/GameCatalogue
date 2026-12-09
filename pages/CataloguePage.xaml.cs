@@ -20,9 +20,9 @@ namespace GameCatalogue_KP.pages
 
         private void LoadTags()
         {
-            var tags = Core.Context.Tags.ToList();
-            TagFilter.ItemsSource = tags.Select(t => t.Name).ToList();
-            TagFilter.Items.Insert(0, "Все жанры");
+            var tags = Core.Context.Tags.Select(t => t.Name).ToList();
+            tags.Insert(0, "Все жанры");
+            TagFilter.ItemsSource = tags;
             TagFilter.SelectedIndex = 0;
         }
 
