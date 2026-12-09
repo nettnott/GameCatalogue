@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="08a7264c9972413683c3bb2e787fd23d" Name="Diagram1">
+      <Diagram DiagramId="08a7264c9972413683c3bb2e787fd23d" Name="Diagram1" ZoomLevel="55">
         <EntityTypeShape EntityType="GameCatalogueModel.Collections" Width="1.5" PointX="5.25" PointY="3.375" IsExpanded="true" />
         <EntityTypeShape EntityType="GameCatalogueModel.DevelopmentStatuses" Width="1.5" PointX="5.25" PointY="0.75" IsExpanded="true" />
         <EntityTypeShape EntityType="GameCatalogueModel.Games" Width="1.5" PointX="7.5" PointY="3" IsExpanded="true" />

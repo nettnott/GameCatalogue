@@ -30,6 +30,7 @@ namespace GameCatalogue_KP
         public int PublisherID { get; set; }
         public string Cover { get; set; }
         public int PublicationStatusID { get; set; }
+        public int UserID { get; set; }
     
         public virtual DevelopmentStatuses DevelopmentStatuses { get; set; }
         public virtual PublicationStatuses PublicationStatuses { get; set; }

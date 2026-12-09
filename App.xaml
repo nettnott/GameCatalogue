@@ -4,6 +4,11 @@
              xmlns:local="clr-namespace:GameCatalogue_KP"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-         
+        <!-- Задается дефолтное оформление приложения -->
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/styles/LightDictionary.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
     </Application.Resources>
 </Application>

@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-      <Schema Namespace="Хранилище GameCatalogueModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+    <Schema Namespace="Хранилище GameCatalogueModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <!--Ошибки, обнаруженные при создании:
 предупреждение 6002: В таблице или представлении "GameCatalogue.dbo.CollectionGames" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
         <EntityType Name="CollectionGames">
@@ -43,7 +43,7 @@
           <Property Name="Description" Type="nvarchar(max)" />
           <Property Name="ReleaseDate" Type="date" Nullable="false" />
           <Property Name="DevStatusID" Type="int" Nullable="false" />
-          <Property Name="PublisherID" Type="int" Nullable="false" />
+          <Property Name="UserID" Type="int" Nullable="false" />
           <Property Name="Cover" Type="varchar(max)" />
           <Property Name="PublicationStatusID" Type="int" Nullable="false" />
         </EntityType>
@@ -312,8 +312,7 @@
             <End Role="Users" EntitySet="Users" />
           </AssociationSet>
         </EntityContainer>
-      </Schema>
-    </edmx:StorageModels>
+      </Schema></edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="GameCatalogueModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
@@ -356,6 +355,7 @@
           <NavigationProperty Name="Reviews" Relationship="Self.FK_Reviews_Games" FromRole="Games" ToRole="Reviews" />
           <NavigationProperty Name="Collections" Relationship="Self.CollectionGames" FromRole="Games" ToRole="Collections" />
           <NavigationProperty Name="Tags" Relationship="Self.GameTags" FromRole="Games" ToRole="Tags" />
+          <Property Name="UserID" Type="Int32" Nullable="false" />
         </EntityType>
         <EntityType Name="PublicationStatuses">
           <Key>
@@ -582,12 +582,12 @@
           <EntitySetMapping Name="Games">
             <EntityTypeMapping TypeName="GameCatalogueModel.Games">
               <MappingFragment StoreEntitySet="Games">
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="Description" ColumnName="Description" />
                 <ScalarProperty Name="ReleaseDate" ColumnName="ReleaseDate" />
                 <ScalarProperty Name="DevStatusID" ColumnName="DevStatusID" />
-                <ScalarProperty Name="PublisherID" ColumnName="PublisherID" />
                 <ScalarProperty Name="Cover" ColumnName="Cover" />
                 <ScalarProperty Name="PublicationStatusID" ColumnName="PublicationStatusID" />
               </MappingFragment>

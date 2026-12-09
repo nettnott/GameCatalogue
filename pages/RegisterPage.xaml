@@ -9,6 +9,31 @@
       Title="RegisterPage">
 
     <Grid>
-        
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="0" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Label Content="Введите логин" Margin="10"/>
+            <Label Content="Выберите роль" Margin="10"/>
+            <Label Content="Подтвердите пароль" Margin="10"/>
+            <Label Content="Введите пароль" Margin="10"/>
+            <Label Content="Введите ФИО" Margin="10"/>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBox x:Name="TBLog" ToolTip="Введите логин" Style="{StaticResource PlaceholderTextBoxStyle}" Tag="Например: sasa" />
+            <ComboBox x:Name="CBRole" ToolTip="Выберите роль">
+                <ComboBoxItem Content="USER" />
+                <ComboBoxItem Content="ADMIN" />
+            </ComboBox>
+            <PasswordBox x:Name="passBxFrst" ToolTip="Введите пароль"/>
+            <PasswordBox x:Name="passBxScnd" ToolTip="Повторите пароль"/>
+            <TextBox x:Name="TBFIO" ToolTip="Введите ФИО" Style="{StaticResource PlaceholderTextBoxStyle}" Tag="Например: Sasalelel Sasalow"/>
+        </StackPanel>
+        <StackPanel Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom">
+            <Button x:Name="regButton" ToolTip="Создать аккаунт" Content="Создать аккаунт" Click="regButton_Click"/>
+            <Button x:Name="ButtonBack" Content="Назад" ToolTip="Назад" Click="ButtonBack_Click"/>
+        </StackPanel>
     </Grid>
 </Page>

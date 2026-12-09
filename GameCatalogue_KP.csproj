@@ -77,6 +77,9 @@
     <Compile Include="Games.cs">
       <DependentUpon>GameCatalogueDBModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="pages\CategoryTabPage.xaml.cs">
+      <DependentUpon>CategoryTabPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="PublicationStatuses.cs">
       <DependentUpon>GameCatalogueDBModel.tt</DependentUpon>
     </Compile>
@@ -143,7 +146,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="pages\CategoryPage.xaml">
+    <Page Include="pages\CategoryTabPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -171,6 +174,14 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="styles\CyberpunkDictionary.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="styles\LightDictionary.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="pages\AccountPage.xaml.cs">
@@ -190,9 +201,6 @@
     </Compile>
     <Compile Include="pages\CataloguePage.xaml.cs">
       <DependentUpon>CataloguePage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="pages\CategoryPage.xaml.cs">
-      <DependentUpon>CategoryPage.xaml</DependentUpon>
     </Compile>
     <Compile Include="pages\ChangePassPage.xaml.cs">
       <DependentUpon>ChangePassPage.xaml</DependentUpon>
@@ -250,7 +258,6 @@
     <Folder Include="images\" />
     <Folder Include="resources\" />
     <Folder Include="services\" />
-    <Folder Include="styles\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="GameCatalogueDBModel.Context.tt">

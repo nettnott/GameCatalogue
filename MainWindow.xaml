@@ -5,8 +5,28 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:GameCatalogue_KP"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-        
+        Title="nottgames" Width="1200" Height="600"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="SingleBorderWindow" ResizeMode="CanResize"
+        Loaded="Window_Loaded" Closing="Window_Closing">
+    <Grid Background="{DynamicResource BackgroundBrush}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="3*"/>
+            <ColumnDefinition Width="1*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="1" HorizontalAlignment="Center" Margin="10">
+            <TextBlock Text="NOTTGAMES" FontSize="24" FontWeight="Bold"/>
+            <Button x:Name="BTNcatalogue" ToolTip="Каталог игр" Content="Каталог" Click="BTNcatalogue_Click" Margin="0, 20"/>
+            <Button x:Name="BTNaccount" ToolTip="Аккаунт" Content="Аккаунт" Click="BTNaccount_Click" Margin="0, 20"/>
+            <Button x:Name="BTNadmin" ToolTip="Администрирование" Content="Админка" Click="BTNadmin_Click" Margin="0, 20"/>
+            <Button x:Name="BTNLogout" ToolTip="Выйти из аккаунта" Content="Выйти из аккаунта" Click="BTNLogout_Click" Margin="0, 20"/>
+
+            <CheckBox x:Name="ChbTheme" HorizontalAlignment="Center" ToolTip="Сменить тему" Content="Темная тема" Checked="ChbTheme_Checked" Unchecked="ChbTheme_Unchecked"/>
+        </StackPanel>
+
+        <TextBlock x:Name="TBDateTime" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+
+        <Frame Grid.Column="0" x:Name="MainFrame" NavigationUIVisibility="Hidden" Margin="10"/>
     </Grid>
 </Window>
