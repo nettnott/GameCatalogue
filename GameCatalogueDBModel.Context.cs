@@ -25,10 +25,12 @@ namespace GameCatalogue_KP
             throw new UnintentionalCodeFirstException();
         }
     
+        public virtual DbSet<CollectionGames> CollectionGames { get; set; }
         public virtual DbSet<Collections> Collections { get; set; }
         public virtual DbSet<Complaints> Complaints { get; set; }
         public virtual DbSet<DevelopmentStatuses> DevelopmentStatuses { get; set; }
         public virtual DbSet<Games> Games { get; set; }
+        public virtual DbSet<GameTags> GameTags { get; set; }
         public virtual DbSet<PublicationStatuses> PublicationStatuses { get; set; }
         public virtual DbSet<Publishers> Publishers { get; set; }
         public virtual DbSet<Reviews> Reviews { get; set; }

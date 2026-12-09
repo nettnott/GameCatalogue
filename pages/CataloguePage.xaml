@@ -6,63 +6,100 @@
       xmlns:local="clr-namespace:GameCatalogue_KP.pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="CataloguePage">
+      Title="Каталог игр"
+      Background="{DynamicResource BgBrush}">
 
-    <Grid>
+    <Grid Margin="20">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center">
-            <TextBox x:Name="TBSearch" ToolTip="Вы можете искать!!" Margin="20, 0" TextChanged="TBSearch_TextChanged" Width="350" Height="35" Style="{StaticResource PlaceholderTextBoxStyle}" Tag="Введите название игры"/>
-            <ComboBox x:Name="CBSort" ToolTip="Выберите сортировку" Margin="20, 0" SelectionChanged="CBSort_SelectionChanged">
-                <ComboBoxItem>A-Z</ComboBoxItem>
-                <ComboBoxItem>Z-A</ComboBoxItem>
+        <!-- Заголовок + поиск -->
+        <Grid Grid.Row="0" Margin="0 0 0 15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Text="Каталог игр"
+                       Style="{StaticResource PageTitle}"
+                       VerticalAlignment="Center"/>
+
+            <TextBox x:Name="SearchBox"
+                     Grid.Column="1"
+                     Width="300"
+                     Style="{StaticResource MainTextBox}"
+                     TextChanged="SearchBox_TextChanged"/>
+        </Grid>
+
+        <!-- Фильтры и сортировка -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0 0 0 15">
+            <ComboBox x:Name="SortCombo"
+                      Width="250"
+                      Style="{StaticResource MainComboBox}"
+                      SelectionChanged="SortCombo_SelectionChanged">
+                <ComboBoxItem Content="По рейтингу (сначала высокие)"/>
+                <ComboBoxItem Content="По рейтингу (сначала низкие)"/>
+                <ComboBoxItem Content="По названию (А-Я)"/>
+                <ComboBoxItem Content="По дате релиза (новые)"/>
             </ComboBox>
-            <ComboBox x:Name="CBFilter" ToolTip="Фильтр по жанру" Margin="20, 0" SelectionChanged="CBFilter_SelectionChanged"/>
+
+            <ComboBox x:Name="TagFilter"
+                      Width="200"
+                      Margin="10 0 0 0"
+                      Style="{StaticResource MainComboBox}"
+                      SelectionChanged="TagFilter_SelectionChanged"/>
         </StackPanel>
 
-        <ListBox x:Name="LBCatalogue" Grid.Row="1" Margin="5" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto" HorizontalContentAlignment="Stretch">
-            <ListBox.ItemsPanel>
-                <ItemsPanelTemplate>
-                    <UniformGrid Columns="2" Background="{DynamicResource BackgroundBrush}"/>
-                </ItemsPanelTemplate>
-            </ListBox.ItemsPanel>
-
+        <!-- Список игр (карточки) -->
+        <ListBox x:Name="GamesList"
+                 Grid.Row="2"
+                 Style="{StaticResource CardListBox}"
+                 ItemContainerStyle="{StaticResource GameCard}"
+                 MouseDoubleClick="GamesList_MouseDoubleClick">
             <ListBox.ItemTemplate>
                 <DataTemplate>
-                    <Border Margin="15" CornerRadius="10" BorderThickness="1" Padding="15" Width="400" Height="200" Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource CardBorderBrush}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
 
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="110"/>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
+                        <!-- Левая часть: название, жанр, издатель -->
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="{Binding Name}"
+                                       FontSize="18"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource TextBrush}"/>
 
-                            <Border Grid.Column="0" Background="{DynamicResource ImageBgBrush}" CornerRadius="6" ClipToBounds="True">
-                                <Image Source="{Binding ImagePath}" Stretch="UniformToFill"/>
-                            </Border>
-                            <Grid Grid.Column="1" Margin="15,0,0,0">
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="*"/>
-                                    <RowDefinition Height="Auto"/>
-                                </Grid.RowDefinitions>
+                            <TextBlock Text="{Binding Tags}"
+                                       Style="{StaticResource MutedText}"
+                                       Margin="0 4 0 0"/>
 
-                                <TextBlock Grid.Row="0" Text="{Binding Name}"/>
-                                <TextBlock Grid.Row="1" Text="{Binding Category.Name}" />
-                                <TextBlock Grid.Row="2" Text="{Binding Description}" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="60"/>
+                            <TextBlock Text="{Binding PublisherName}"
+                                       Style="{StaticResource MutedText}"
+                                       Margin="0 2 0 0"/>
+                        </StackPanel>
 
-                                <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
-                                    <TextBlock Text="{Binding Price}" FontSize="15" FontWeight="ExtraBold" Foreground="{DynamicResource PriceBrush}"/>
-                                    <TextBlock Text=" ₽" FontSize="15" FontWeight="ExtraBold" Foreground="{DynamicResource PriceBrush}"/>
-                                </StackPanel>
-
-                            </Grid>
-                        </Grid>
-                    </Border>
+                        <!-- Правая часть: рейтинг и дата -->
+                        <StackPanel Grid.Column="1"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center">
+                            <TextBlock FontSize="22"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource AccentBrush}"
+                                       HorizontalAlignment="Right">
+                                <TextBlock.Text>
+                                    <Binding Path="Rating" StringFormat="{}{0:0.0} ★"/>
+                                </TextBlock.Text>
+                            </TextBlock>
+                            <TextBlock Text="{Binding ReleaseDate, StringFormat={}{0:dd.MM.yyyy}}"
+                                       Style="{StaticResource MutedText}"
+                                       HorizontalAlignment="Right"/>
+                        </StackPanel>
+                    </Grid>
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>

@@ -6,38 +6,44 @@
       xmlns:local="clr-namespace:GameCatalogue_KP.pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="LoginPage">
+      Title="Вход в систему"
+      Background="{DynamicResource BgBrush}">
 
-    <Grid Margin="30">
-        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Orientation="Vertical">
-            <Label Content="Капча:" Visibility="Collapsed" Name="labelCaptcha"/>
-            <TextBox 
-             CommandManager.PreviewExecuted="textBox_PreviewExecuted"
-             ContextMenu="{x:Null}"
-             Visibility="Collapsed"
-             x:Name="captcha"
-             Height="45"
-             Foreground="Red"
-             FontStyle="Italic"
-             FontWeight="Heavy"
-             VerticalAlignment="Top"
-             Width="155"
-             Background="{x:Null}"
-             FontStretch="UltraCondensed"
-             IsReadOnly="True"
-             HorizontalContentAlignment="Center"
-             FontSize="20" />
-            <TextBox Visibility="Collapsed" x:Name="captchaInput" Style="{StaticResource PlaceholderTextBoxStyle}" Tag="Введите текст с изображения" />
-            <Button x:Name="submitCaptcha" Visibility="Collapsed" Content="Подтвердить" ToolTip="Подтвердить ввод капчи" Click="submitCaptcha_Click" />
+    <Grid VerticalAlignment="Center" HorizontalAlignment="Center">
+        <Border Background="{DynamicResource PanelBrush}"
+                CornerRadius="12"
+                Padding="40 30"
+                Width="380"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="1">
 
+            <StackPanel>
+                <TextBlock Text="Вход в каталог"
+                           Style="{StaticResource PageTitle}"
+                           HorizontalAlignment="Center"
+                           FontSize="24"/>
 
-            <Label Content="Логин" x:Name="labelLogin"/>
-            <TextBox x:Name="TBLogin" ToolTip="Введите логин" Style="{StaticResource PlaceholderTextBoxStyle}" Tag="Например: sasa"/>
-            <Label Content="Пароль" x:Name="labelPass"/>
-            <PasswordBox x:Name="PasswordBox" ToolTip="Введите пароль"/>
-            <Button x:Name="BTNEnter" Content="Войти" ToolTip="Нажмите, чтобы войти" Margin="0, 10" Click="BTNEnter_Click" />
-            <Button x:Name="BTNReg" Content="Создать аккаунт" ToolTip="Нажмите, чтобы создать аккаунт" Margin="0, 10" Click="BTNReg_Click"/>
-            <Button x:Name="BTNChangePassword" Content="Сменить пароль" ToolTip="Нажмите, чтобы сменить пароль" Margin="0,10" Click="BTNChangePassword_Click"/>
-        </StackPanel>
+                <TextBlock Text="Логин"
+                           Style="{StaticResource Label}"
+                           Margin="0 10 0 4"/>
+                <TextBox x:Name="LoginBox"
+                         Style="{StaticResource MainTextBox}"/>
+
+                <TextBlock Text="Пароль"
+                           Style="{StaticResource Label}"
+                           Margin="0 10 0 4"/>
+                <PasswordBox x:Name="PasswordBox"
+                             Style="{StaticResource MainPasswordBox}"/>
+
+                <Button Content="Войти"
+                        Style="{StaticResource MainButton}"
+                        Margin="0 20 0 10"
+                        Click="Login_Click"/>
+
+                <Button Content="Нет аккаунта? Зарегистрироваться"
+                        Style="{StaticResource SecondaryButton}"
+                        Click="GoToRegister_Click"/>
+            </StackPanel>
+        </Border>
     </Grid>
 </Page>

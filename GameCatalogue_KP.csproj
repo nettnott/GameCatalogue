@@ -63,6 +63,9 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="CollectionGames.cs">
+      <DependentUpon>GameCatalogueDBModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="Collections.cs">
       <DependentUpon>GameCatalogueDBModel.tt</DependentUpon>
     </Compile>
@@ -88,6 +91,9 @@
       <DependentUpon>GameCatalogueDBModel.edmx</DependentUpon>
     </Compile>
     <Compile Include="Games.cs">
+      <DependentUpon>GameCatalogueDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GameTags.cs">
       <DependentUpon>GameCatalogueDBModel.tt</DependentUpon>
     </Compile>
     <Compile Include="pages\ComplaintsPage.xaml.cs">

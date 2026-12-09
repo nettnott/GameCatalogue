@@ -5,28 +5,75 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:GameCatalogue_KP"
         mc:Ignorable="d"
-        Title="nottgames" Width="1200" Height="600"
+        Title="Каталог игр"
+        Height="700" Width="1100"
         WindowStartupLocation="CenterScreen"
-        WindowStyle="SingleBorderWindow" ResizeMode="CanResize"
-        Loaded="Window_Loaded" Closing="Window_Closing">
-    <Grid Background="{DynamicResource BackgroundBrush}">
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="3*"/>
-            <ColumnDefinition Width="1*"/>
-        </Grid.ColumnDefinitions>
+        Background="{DynamicResource BgBrush}">
 
-        <StackPanel Grid.Column="1" HorizontalAlignment="Center" Margin="10">
-            <TextBlock Text="NOTTGAMES" FontSize="24" FontWeight="Bold"/>
-            <Button x:Name="BTNcatalogue" ToolTip="Каталог игр" Content="Каталог" Click="BTNcatalogue_Click" Margin="0, 20"/>
-            <Button x:Name="BTNaccount" ToolTip="Аккаунт" Content="Аккаунт" Click="BTNaccount_Click" Margin="0, 20"/>
-            <Button x:Name="BTNadmin" ToolTip="Администрирование" Content="Админка" Click="BTNadmin_Click" Margin="0, 20"/>
-            <Button x:Name="BTNLogout" ToolTip="Выйти из аккаунта" Content="Выйти из аккаунта" Click="BTNLogout_Click" Margin="0, 20"/>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
-            <CheckBox x:Name="ChbTheme" HorizontalAlignment="Center" ToolTip="Сменить тему" Content="Темная тема" Checked="ChbTheme_Checked" Unchecked="ChbTheme_Unchecked"/>
-        </StackPanel>
+        <!-- Шапка -->
+        <Border Grid.Row="0"
+                Background="{DynamicResource PanelBrush}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="0 0 0 1"
+                Padding="16 12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
 
-        <TextBlock x:Name="TBDateTime" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+                <!-- Кнопка назад -->
+                <Button x:Name="BtnBack"
+                        Grid.Column="0"
+                        Content="← Назад"
+                        Style="{StaticResource SecondaryButton}"
+                        Click="BtnBack_Click"
+                        Visibility="Collapsed"
+                        Margin="0 0 12 0"/>
 
-        <Frame Grid.Column="0" x:Name="MainFrame" NavigationUIVisibility="Hidden" Margin="10"/>
+                <!-- Заголовок -->
+                <TextBlock Grid.Column="1"
+                           Text="Каталог игр"
+                           FontSize="18"
+                           FontWeight="Bold"
+                           Foreground="{DynamicResource TextBrush}"
+                           VerticalAlignment="Center"/>
+
+                <!-- Правая часть: тема + выход -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                    <Button x:Name="BtnTheme"
+                            Content="🌙 Тёмная"
+                            Style="{StaticResource SecondaryButton}"
+                            Click="BtnTheme_Click"
+                            Margin="0 0 8 0"/>
+
+                    <Button x:Name="BtnAccount"
+                            Content="Аккаунт"
+                            Style="{StaticResource SecondaryButton}"
+                            Click="BtnAccount_Click"
+                            Margin="0 0 8 0"
+                            Visibility="Collapsed"/>
+
+                    <Button x:Name="BtnLogout"
+                            Content="Выйти"
+                            Style="{StaticResource SecondaryButton}"
+                            Click="BtnLogout_Click"
+                            Visibility="Collapsed"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Область страниц -->
+        <Frame x:Name="MainFrame"
+               Grid.Row="1"
+               NavigationUIVisibility="Hidden"
+               Navigated="MainFrame_Navigated"/>
     </Grid>
 </Window>

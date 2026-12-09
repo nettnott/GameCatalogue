@@ -17,7 +17,7 @@ namespace GameCatalogue_KP
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public Collections()
         {
-            this.Games = new HashSet<Games>();
+            this.CollectionGames = new HashSet<CollectionGames>();
         }
     
         public int ID { get; set; }
@@ -28,8 +28,8 @@ namespace GameCatalogue_KP
         public System.DateTime CreatedAt { get; set; }
         public string Cover { get; set; }
     
-        public virtual Users Users { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Games> Games { get; set; }
+        public virtual ICollection<CollectionGames> CollectionGames { get; set; }
+        public virtual Users Users { get; set; }
     }
 }

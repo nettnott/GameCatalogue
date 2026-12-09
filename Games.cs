@@ -17,10 +17,10 @@ namespace GameCatalogue_KP
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public Games()
         {
+            this.CollectionGames = new HashSet<CollectionGames>();
             this.Complaints = new HashSet<Complaints>();
+            this.GameTags = new HashSet<GameTags>();
             this.Reviews = new HashSet<Reviews>();
-            this.Collections = new HashSet<Collections>();
-            this.Tags = new HashSet<Tags>();
         }
     
         public int ID { get; set; }
@@ -33,15 +33,15 @@ namespace GameCatalogue_KP
         public int PublicationStatusID { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<CollectionGames> CollectionGames { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Complaints> Complaints { get; set; }
         public virtual DevelopmentStatuses DevelopmentStatuses { get; set; }
         public virtual PublicationStatuses PublicationStatuses { get; set; }
         public virtual Publishers Publishers { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<GameTags> GameTags { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Reviews> Reviews { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Collections> Collections { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Tags> Tags { get; set; }
     }
 }

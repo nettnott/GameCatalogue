@@ -6,34 +6,56 @@
       xmlns:local="clr-namespace:GameCatalogue_KP.pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="RegisterPage">
+      Title="Регистрация"
+      Background="{DynamicResource BgBrush}">
 
-    <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="*" />
-        </Grid.ColumnDefinitions>
+    <Grid VerticalAlignment="Center" HorizontalAlignment="Center">
+        <Border Background="{DynamicResource PanelBrush}"
+                CornerRadius="12"
+                Padding="40 30"
+                Width="400"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="1">
 
-        <StackPanel Grid.Column="0" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <Label Content="Введите логин" Margin="10"/>
-            <Label Content="Выберите роль" Margin="10"/>
-            <Label Content="Подтвердите пароль" Margin="10"/>
-            <Label Content="Введите пароль" Margin="10"/>
-            <Label Content="Введите ФИО" Margin="10"/>
-        </StackPanel>
-        <StackPanel Grid.Column="1" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <TextBox x:Name="TBLog" ToolTip="Введите логин" Style="{StaticResource PlaceholderTextBoxStyle}" Tag="Например: sasa" />
-            <ComboBox x:Name="CBRole" ToolTip="Выберите роль">
-                <ComboBoxItem Content="USER" />
-                <ComboBoxItem Content="ADMIN" />
-            </ComboBox>
-            <PasswordBox x:Name="passBxFrst" ToolTip="Введите пароль"/>
-            <PasswordBox x:Name="passBxScnd" ToolTip="Повторите пароль"/>
-            <TextBox x:Name="TBFIO" ToolTip="Введите ФИО" Style="{StaticResource PlaceholderTextBoxStyle}" Tag="Например: Sasalelel Sasalow"/>
-        </StackPanel>
-        <StackPanel Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom">
-            <Button x:Name="regButton" ToolTip="Создать аккаунт" Content="Создать аккаунт" Click="regButton_Click"/>
-            <Button x:Name="ButtonBack" Content="Назад" ToolTip="Назад" Click="ButtonBack_Click"/>
-        </StackPanel>
+            <StackPanel>
+                <TextBlock Text="Регистрация"
+                           Style="{StaticResource PageTitle}"
+                           HorizontalAlignment="Center"
+                           FontSize="24"/>
+
+                <TextBlock Text="Логин"
+                           Style="{StaticResource Label}"
+                           Margin="0 10 0 4"/>
+                <TextBox x:Name="LoginBox"
+                         Style="{StaticResource MainTextBox}"/>
+
+                <TextBlock Text="Полное имя"
+                           Style="{StaticResource Label}"
+                           Margin="0 10 0 4"/>
+                <TextBox x:Name="FullNameBox"
+                         Style="{StaticResource MainTextBox}"/>
+
+                <TextBlock Text="Пароль"
+                           Style="{StaticResource Label}"
+                           Margin="0 10 0 4"/>
+                <PasswordBox x:Name="PasswordBox"
+                             Style="{StaticResource MainPasswordBox}"/>
+
+                <TextBlock Text="Повторите пароль"
+                           Style="{StaticResource Label}"
+                           Margin="0 10 0 4"/>
+                <PasswordBox x:Name="PasswordConfirmBox"
+                             Style="{StaticResource MainPasswordBox}"/>
+
+                <Button Content="Зарегистрироваться"
+                        Style="{StaticResource MainButton}"
+                        Margin="0 20 0 10"
+                        Click="Register_Click"/>
+
+                <Button Content="Назад ко входу"
+                        Style="{StaticResource SecondaryButton}"
+                        Click="BackToLogin_Click"/>
+            </StackPanel>
+        </Border>
     </Grid>
 </Page>
