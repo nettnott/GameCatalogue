@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-    <Schema Namespace="Хранилище GameCatalogueModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+      <Schema Namespace="Хранилище GameCatalogueModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <!--Ошибки, обнаруженные при создании:
 предупреждение 6002: В таблице или представлении "GameCatalogue.dbo.CollectionGames" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
         <EntityType Name="CollectionGames">
@@ -27,6 +27,18 @@
           <Property Name="CreatedAt" Type="datetime" Nullable="false" />
           <Property Name="Cover" Type="nvarchar(max)" />
         </EntityType>
+        <EntityType Name="Complaints">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserId" Type="int" Nullable="false" />
+          <Property Name="GameId" Type="int" />
+          <Property Name="ReviewId" Type="int" />
+          <Property Name="Reason" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="StatusId" Type="int" Nullable="false" />
+          <Property Name="CreatedAt" Type="datetime" />
+        </EntityType>
         <EntityType Name="DevelopmentStatuses">
           <Key>
             <PropertyRef Name="ID" />
@@ -43,7 +55,7 @@
           <Property Name="Description" Type="nvarchar(max)" />
           <Property Name="ReleaseDate" Type="date" Nullable="false" />
           <Property Name="DevStatusID" Type="int" Nullable="false" />
-          <Property Name="UserID" Type="int" Nullable="false" />
+          <Property Name="PublisherID" Type="int" Nullable="false" />
           <Property Name="Cover" Type="varchar(max)" />
           <Property Name="PublicationStatusID" Type="int" Nullable="false" />
         </EntityType>
@@ -64,6 +76,13 @@
           <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
         </EntityType>
+        <EntityType Name="Publishers">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
         <EntityType Name="Reviews">
           <Key>
             <PropertyRef Name="ID" />
@@ -74,6 +93,7 @@
           <Property Name="Rating" Type="int" Nullable="false" />
           <Property Name="Comment" Type="nvarchar(max)" />
           <Property Name="CreatedAt" Type="datetime" Nullable="false" />
+          <Property Name="IsApproved" Type="bit" />
         </EntityType>
         <EntityType Name="Roles">
           <Key>
@@ -108,7 +128,45 @@
           <Property Name="Login" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="PasswordHash" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="RoleID" Type="int" Nullable="false" />
+          <Property Name="FavoriteGenreId" Type="int" />
+          <Property Name="FavoritePublisherId" Type="int" />
         </EntityType>
+        <Association Name="FK__Complaint__GameI__60A75C0F">
+          <End Role="Games" Type="Self.Games" Multiplicity="0..1" />
+          <End Role="Complaints" Type="Self.Complaints" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Games">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Complaints">
+              <PropertyRef Name="GameId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Complaint__Revie__619B8048">
+          <End Role="Reviews" Type="Self.Reviews" Multiplicity="0..1" />
+          <End Role="Complaints" Type="Self.Complaints" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Reviews">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Complaints">
+              <PropertyRef Name="ReviewId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Complaint__UserI__5FB337D6">
+          <End Role="Users" Type="Self.Users" Multiplicity="1" />
+          <End Role="Complaints" Type="Self.Complaints" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Complaints">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_CollectionGames_Collections">
           <End Role="Collections" Type="Self.Collections" Multiplicity="1">
             <OnDelete Action="Cascade" />
@@ -176,6 +234,20 @@
             </Principal>
             <Dependent Role="Games">
               <PropertyRef Name="PublicationStatusID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Games_Publishers">
+          <End Role="Publishers" Type="Self.Publishers" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Games" Type="Self.Games" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Publishers">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Games">
+              <PropertyRef Name="PublisherID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -251,9 +323,11 @@
         </Association>
         <EntityContainer Name="Хранилище GameCatalogueModelContainer">
           <EntitySet Name="Collections" EntityType="Self.Collections" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Complaints" EntityType="Self.Complaints" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DevelopmentStatuses" EntityType="Self.DevelopmentStatuses" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Games" EntityType="Self.Games" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PublicationStatuses" EntityType="Self.PublicationStatuses" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Publishers" EntityType="Self.Publishers" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Reviews" EntityType="Self.Reviews" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Roles" EntityType="Self.Roles" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
@@ -271,6 +345,18 @@
     [GameTags].[TagID] AS [TagID]
     FROM [dbo].[GameTags] AS [GameTags]</DefiningQuery>
           </EntitySet>
+          <AssociationSet Name="FK__Complaint__GameI__60A75C0F" Association="Self.FK__Complaint__GameI__60A75C0F">
+            <End Role="Games" EntitySet="Games" />
+            <End Role="Complaints" EntitySet="Complaints" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Complaint__Revie__619B8048" Association="Self.FK__Complaint__Revie__619B8048">
+            <End Role="Reviews" EntitySet="Reviews" />
+            <End Role="Complaints" EntitySet="Complaints" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Complaint__UserI__5FB337D6" Association="Self.FK__Complaint__UserI__5FB337D6">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="Complaints" EntitySet="Complaints" />
+          </AssociationSet>
           <AssociationSet Name="FK_CollectionGames_Collections" Association="Self.FK_CollectionGames_Collections">
             <End Role="Collections" EntitySet="Collections" />
             <End Role="CollectionGames" EntitySet="CollectionGames" />
@@ -289,6 +375,10 @@
           </AssociationSet>
           <AssociationSet Name="FK_Games_PublicationStatuses" Association="Self.FK_Games_PublicationStatuses">
             <End Role="PublicationStatuses" EntitySet="PublicationStatuses" />
+            <End Role="Games" EntitySet="Games" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Games_Publishers" Association="Self.FK_Games_Publishers">
+            <End Role="Publishers" EntitySet="Publishers" />
             <End Role="Games" EntitySet="Games" />
           </AssociationSet>
           <AssociationSet Name="FK_GameTags_Games" Association="Self.FK_GameTags_Games">
@@ -312,7 +402,8 @@
             <End Role="Users" EntitySet="Users" />
           </AssociationSet>
         </EntityContainer>
-      </Schema></edmx:StorageModels>
+      </Schema>
+    </edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="GameCatalogueModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
@@ -329,6 +420,21 @@
           <Property Name="Cover" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Users" Relationship="Self.FK_Collections_Users" FromRole="Collections" ToRole="Users" />
           <NavigationProperty Name="Games" Relationship="Self.CollectionGames" FromRole="Collections" ToRole="Games" />
+        </EntityType>
+        <EntityType Name="Complaints">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserId" Type="Int32" Nullable="false" />
+          <Property Name="GameId" Type="Int32" />
+          <Property Name="ReviewId" Type="Int32" />
+          <Property Name="Reason" Type="String" MaxLength="500" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="StatusId" Type="Int32" Nullable="false" />
+          <Property Name="CreatedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Games" Relationship="Self.FK__Complaint__GameI__60A75C0F" FromRole="Complaints" ToRole="Games" />
+          <NavigationProperty Name="Reviews" Relationship="Self.FK__Complaint__Revie__619B8048" FromRole="Complaints" ToRole="Reviews" />
+          <NavigationProperty Name="Users" Relationship="Self.FK__Complaint__UserI__5FB337D6" FromRole="Complaints" ToRole="Users" />
         </EntityType>
         <EntityType Name="DevelopmentStatuses">
           <Key>
@@ -350,12 +456,13 @@
           <Property Name="PublisherID" Type="Int32" Nullable="false" />
           <Property Name="Cover" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="PublicationStatusID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Complaints" Relationship="Self.FK__Complaint__GameI__60A75C0F" FromRole="Games" ToRole="Complaints" />
           <NavigationProperty Name="DevelopmentStatuses" Relationship="Self.FK_Games_DevelopmentStatuses" FromRole="Games" ToRole="DevelopmentStatuses" />
           <NavigationProperty Name="PublicationStatuses" Relationship="Self.FK_Games_PublicationStatuses" FromRole="Games" ToRole="PublicationStatuses" />
+          <NavigationProperty Name="Publishers" Relationship="Self.FK_Games_Publishers" FromRole="Games" ToRole="Publishers" />
           <NavigationProperty Name="Reviews" Relationship="Self.FK_Reviews_Games" FromRole="Games" ToRole="Reviews" />
           <NavigationProperty Name="Collections" Relationship="Self.CollectionGames" FromRole="Games" ToRole="Collections" />
           <NavigationProperty Name="Tags" Relationship="Self.GameTags" FromRole="Games" ToRole="Tags" />
-          <Property Name="UserID" Type="Int32" Nullable="false" />
         </EntityType>
         <EntityType Name="PublicationStatuses">
           <Key>
@@ -364,6 +471,14 @@
           <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
           <NavigationProperty Name="Games" Relationship="Self.FK_Games_PublicationStatuses" FromRole="PublicationStatuses" ToRole="Games" />
+        </EntityType>
+        <EntityType Name="Publishers">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Games" Relationship="Self.FK_Games_Publishers" FromRole="Publishers" ToRole="Games" />
         </EntityType>
         <EntityType Name="Reviews">
           <Key>
@@ -375,6 +490,8 @@
           <Property Name="Rating" Type="Int32" Nullable="false" />
           <Property Name="Comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="IsApproved" Type="Boolean" />
+          <NavigationProperty Name="Complaints" Relationship="Self.FK__Complaint__Revie__619B8048" FromRole="Reviews" ToRole="Complaints" />
           <NavigationProperty Name="Games" Relationship="Self.FK_Reviews_Games" FromRole="Reviews" ToRole="Games" />
           <NavigationProperty Name="Users" Relationship="Self.FK_Reviews_Users" FromRole="Reviews" ToRole="Users" />
         </EntityType>
@@ -413,7 +530,10 @@
           <Property Name="Login" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="PasswordHash" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="RoleID" Type="Int32" Nullable="false" />
+          <Property Name="FavoriteGenreId" Type="Int32" />
+          <Property Name="FavoritePublisherId" Type="Int32" />
           <NavigationProperty Name="Collections" Relationship="Self.FK_Collections_Users" FromRole="Users" ToRole="Collections" />
+          <NavigationProperty Name="Complaints" Relationship="Self.FK__Complaint__UserI__5FB337D6" FromRole="Users" ToRole="Complaints" />
           <NavigationProperty Name="Reviews" Relationship="Self.FK_Reviews_Users" FromRole="Users" ToRole="Reviews" />
           <NavigationProperty Name="Roles" Relationship="Self.FK_Users_Roles" FromRole="Users" ToRole="Roles" />
         </EntityType>
@@ -428,6 +548,42 @@
             </Principal>
             <Dependent Role="Collections">
               <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Complaint__GameI__60A75C0F">
+          <End Role="Games" Type="Self.Games" Multiplicity="0..1" />
+          <End Role="Complaints" Type="Self.Complaints" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Games">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Complaints">
+              <PropertyRef Name="GameId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Complaint__Revie__619B8048">
+          <End Role="Reviews" Type="Self.Reviews" Multiplicity="0..1" />
+          <End Role="Complaints" Type="Self.Complaints" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Reviews">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Complaints">
+              <PropertyRef Name="ReviewId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Complaint__UserI__5FB337D6">
+          <End Role="Users" Type="Self.Users" Multiplicity="1" />
+          <End Role="Complaints" Type="Self.Complaints" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Complaints">
+              <PropertyRef Name="UserId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -456,6 +612,20 @@
             </Principal>
             <Dependent Role="Games">
               <PropertyRef Name="PublicationStatusID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Games_Publishers">
+          <End Role="Publishers" Type="Self.Publishers" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Games" Type="Self.Games" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Publishers">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Games">
+              <PropertyRef Name="PublisherID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -511,9 +681,11 @@
         </Association>
         <EntityContainer Name="GameCatalogueEntities" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="Collections" EntityType="Self.Collections" />
+          <EntitySet Name="Complaints" EntityType="Self.Complaints" />
           <EntitySet Name="DevelopmentStatuses" EntityType="Self.DevelopmentStatuses" />
           <EntitySet Name="Games" EntityType="Self.Games" />
           <EntitySet Name="PublicationStatuses" EntityType="Self.PublicationStatuses" />
+          <EntitySet Name="Publishers" EntityType="Self.Publishers" />
           <EntitySet Name="Reviews" EntityType="Self.Reviews" />
           <EntitySet Name="Roles" EntityType="Self.Roles" />
           <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
@@ -523,12 +695,28 @@
             <End Role="Users" EntitySet="Users" />
             <End Role="Collections" EntitySet="Collections" />
           </AssociationSet>
+          <AssociationSet Name="FK__Complaint__GameI__60A75C0F" Association="Self.FK__Complaint__GameI__60A75C0F">
+            <End Role="Games" EntitySet="Games" />
+            <End Role="Complaints" EntitySet="Complaints" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Complaint__Revie__619B8048" Association="Self.FK__Complaint__Revie__619B8048">
+            <End Role="Reviews" EntitySet="Reviews" />
+            <End Role="Complaints" EntitySet="Complaints" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Complaint__UserI__5FB337D6" Association="Self.FK__Complaint__UserI__5FB337D6">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="Complaints" EntitySet="Complaints" />
+          </AssociationSet>
           <AssociationSet Name="FK_Games_DevelopmentStatuses" Association="Self.FK_Games_DevelopmentStatuses">
             <End Role="DevelopmentStatuses" EntitySet="DevelopmentStatuses" />
             <End Role="Games" EntitySet="Games" />
           </AssociationSet>
           <AssociationSet Name="FK_Games_PublicationStatuses" Association="Self.FK_Games_PublicationStatuses">
             <End Role="PublicationStatuses" EntitySet="PublicationStatuses" />
+            <End Role="Games" EntitySet="Games" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Games_Publishers" Association="Self.FK_Games_Publishers">
+            <End Role="Publishers" EntitySet="Publishers" />
             <End Role="Games" EntitySet="Games" />
           </AssociationSet>
           <AssociationSet Name="FK_Reviews_Games" Association="Self.FK_Reviews_Games">
@@ -571,6 +759,19 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="Complaints">
+            <EntityTypeMapping TypeName="GameCatalogueModel.Complaints">
+              <MappingFragment StoreEntitySet="Complaints">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="GameId" ColumnName="GameId" />
+                <ScalarProperty Name="ReviewId" ColumnName="ReviewId" />
+                <ScalarProperty Name="Reason" ColumnName="Reason" />
+                <ScalarProperty Name="StatusId" ColumnName="StatusId" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="DevelopmentStatuses">
             <EntityTypeMapping TypeName="GameCatalogueModel.DevelopmentStatuses">
               <MappingFragment StoreEntitySet="DevelopmentStatuses">
@@ -582,12 +783,12 @@
           <EntitySetMapping Name="Games">
             <EntityTypeMapping TypeName="GameCatalogueModel.Games">
               <MappingFragment StoreEntitySet="Games">
-                <ScalarProperty Name="UserID" ColumnName="UserID" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="Description" ColumnName="Description" />
                 <ScalarProperty Name="ReleaseDate" ColumnName="ReleaseDate" />
                 <ScalarProperty Name="DevStatusID" ColumnName="DevStatusID" />
+                <ScalarProperty Name="PublisherID" ColumnName="PublisherID" />
                 <ScalarProperty Name="Cover" ColumnName="Cover" />
                 <ScalarProperty Name="PublicationStatusID" ColumnName="PublicationStatusID" />
               </MappingFragment>
@@ -601,6 +802,14 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="Publishers">
+            <EntityTypeMapping TypeName="GameCatalogueModel.Publishers">
+              <MappingFragment StoreEntitySet="Publishers">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="Reviews">
             <EntityTypeMapping TypeName="GameCatalogueModel.Reviews">
               <MappingFragment StoreEntitySet="Reviews">
@@ -610,6 +819,7 @@
                 <ScalarProperty Name="Rating" ColumnName="Rating" />
                 <ScalarProperty Name="Comment" ColumnName="Comment" />
                 <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="IsApproved" ColumnName="IsApproved" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -648,6 +858,8 @@
                 <ScalarProperty Name="Login" ColumnName="Login" />
                 <ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />
                 <ScalarProperty Name="RoleID" ColumnName="RoleID" />
+                <ScalarProperty Name="FavoriteGenreId" ColumnName="FavoriteGenreId" />
+                <ScalarProperty Name="FavoritePublisherId" ColumnName="FavoritePublisherId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

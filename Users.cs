@@ -18,6 +18,7 @@ namespace GameCatalogue_KP
         public Users()
         {
             this.Collections = new HashSet<Collections>();
+            this.Complaints = new HashSet<Complaints>();
             this.Reviews = new HashSet<Reviews>();
         }
     
@@ -26,9 +27,13 @@ namespace GameCatalogue_KP
         public string Login { get; set; }
         public string PasswordHash { get; set; }
         public int RoleID { get; set; }
+        public Nullable<int> FavoriteGenreId { get; set; }
+        public Nullable<int> FavoritePublisherId { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Collections> Collections { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Complaints> Complaints { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Reviews> Reviews { get; set; }
         public virtual Roles Roles { get; set; }

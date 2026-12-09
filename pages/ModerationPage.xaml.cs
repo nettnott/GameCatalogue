@@ -16,11 +16,11 @@ using System.Windows.Shapes;
 namespace GameCatalogue_KP.pages
 {
     /// <summary>
-    /// Логика взаимодействия для AddUserPage.xaml
+    /// Логика взаимодействия для ModerationPage.xaml
     /// </summary>
-    public partial class AddUserPage : Page
+    public partial class ModerationPage : Page
     {
-        public AddUserPage()
+        public ModerationPage()
         {
             InitializeComponent();
         }

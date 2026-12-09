@@ -66,21 +66,46 @@
     <Compile Include="Collections.cs">
       <DependentUpon>GameCatalogueDBModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="Complaints.cs">
+      <DependentUpon>GameCatalogueDBModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="DevelopmentStatuses.cs">
       <DependentUpon>GameCatalogueDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GameCatalogueDBModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>GameCatalogueDBModel.Context.tt</DependentUpon>
     </Compile>
     <Compile Include="GameCatalogueDBModel.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>GameCatalogueDBModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="GameCatalogueDBModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>GameCatalogueDBModel.edmx</DependentUpon>
+    </Compile>
     <Compile Include="Games.cs">
       <DependentUpon>GameCatalogueDBModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="pages\CategoryTabPage.xaml.cs">
-      <DependentUpon>CategoryTabPage.xaml</DependentUpon>
+    <Compile Include="pages\ComplaintsPage.xaml.cs">
+      <DependentUpon>ComplaintsPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\GamePage.xaml.cs">
+      <DependentUpon>GamePage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\ModerationPage.xaml.cs">
+      <DependentUpon>ModerationPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\MyGamesPage.xaml.cs">
+      <DependentUpon>MyGamesPage.xaml</DependentUpon>
     </Compile>
     <Compile Include="PublicationStatuses.cs">
+      <DependentUpon>GameCatalogueDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Publishers.cs">
       <DependentUpon>GameCatalogueDBModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Reviews.cs">
@@ -108,16 +133,6 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Core.cs" />
-    <Compile Include="GameCatalogueDBModel.Context.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>GameCatalogueDBModel.Context.tt</DependentUpon>
-    </Compile>
-    <Compile Include="GameCatalogueDBModel.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>GameCatalogueDBModel.edmx</DependentUpon>
-    </Compile>
     <Compile Include="Lists.cs" />
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
@@ -127,19 +142,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="pages\AddCategoryPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
     <Page Include="pages\AddGamePage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="pages\AddUserPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="pages\AdminPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -147,15 +150,15 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="pages\CategoryTabPage.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
     <Page Include="pages\ChangePassPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="pages\DiagramsPage.xaml">
+    <Page Include="pages\ComplaintsPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\GamePage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -167,6 +170,14 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="pages\ModerationPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\MyGamesPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="pages\RegisterPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -175,7 +186,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="styles\CyberpunkDictionary.xaml">
+    <Page Include="styles\DarkDictionary.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -188,26 +199,14 @@
     <Compile Include="pages\AccountPage.xaml.cs">
       <DependentUpon>AccountPage.xaml</DependentUpon>
     </Compile>
-    <Compile Include="pages\AddCategoryPage.xaml.cs">
-      <DependentUpon>AddCategoryPage.xaml</DependentUpon>
-    </Compile>
     <Compile Include="pages\AddGamePage.xaml.cs">
       <DependentUpon>AddGamePage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="pages\AddUserPage.xaml.cs">
-      <DependentUpon>AddUserPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="pages\AdminPage.xaml.cs">
-      <DependentUpon>AdminPage.xaml</DependentUpon>
     </Compile>
     <Compile Include="pages\CataloguePage.xaml.cs">
       <DependentUpon>CataloguePage.xaml</DependentUpon>
     </Compile>
     <Compile Include="pages\ChangePassPage.xaml.cs">
       <DependentUpon>ChangePassPage.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="pages\DiagramsPage.xaml.cs">
-      <DependentUpon>DiagramsPage.xaml</DependentUpon>
     </Compile>
     <Compile Include="pages\GamesTabPage.xaml.cs">
       <DependentUpon>GamesTabPage.xaml</DependentUpon>
@@ -260,19 +259,19 @@
     <Folder Include="resources\" />
   </ItemGroup>
   <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
     <Content Include="GameCatalogueDBModel.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>GameCatalogueDBModel.Context.cs</LastGenOutput>
       <DependentUpon>GameCatalogueDBModel.edmx</DependentUpon>
+      <LastGenOutput>GameCatalogueDBModel.Context.cs</LastGenOutput>
     </Content>
     <Content Include="GameCatalogueDBModel.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>GameCatalogueDBModel.edmx</DependentUpon>
       <LastGenOutput>GameCatalogueDBModel.cs</LastGenOutput>
     </Content>
-  </ItemGroup>
-  <ItemGroup>
-    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

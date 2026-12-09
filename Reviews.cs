@@ -14,13 +14,22 @@ namespace GameCatalogue_KP
     
     public partial class Reviews
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public Reviews()
+        {
+            this.Complaints = new HashSet<Complaints>();
+        }
+    
         public int ID { get; set; }
         public int GameID { get; set; }
         public int UserID { get; set; }
         public int Rating { get; set; }
         public string Comment { get; set; }
         public System.DateTime CreatedAt { get; set; }
+        public Nullable<bool> IsApproved { get; set; }
     
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Complaints> Complaints { get; set; }
         public virtual Games Games { get; set; }
         public virtual Users Users { get; set; }
     }

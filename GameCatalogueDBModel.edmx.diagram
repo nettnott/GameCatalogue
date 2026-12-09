@@ -4,19 +4,25 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="08a7264c9972413683c3bb2e787fd23d" Name="Diagram1" ZoomLevel="55">
-        <EntityTypeShape EntityType="GameCatalogueModel.Collections" Width="1.5" PointX="5.25" PointY="3.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="GameCatalogueModel.DevelopmentStatuses" Width="1.5" PointX="5.25" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="GameCatalogueModel.Games" Width="1.5" PointX="7.5" PointY="3" IsExpanded="true" />
-        <EntityTypeShape EntityType="GameCatalogueModel.PublicationStatuses" Width="1.5" PointX="5.25" PointY="7.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="GameCatalogueModel.Reviews" Width="1.5" PointX="9.75" PointY="3.5" IsExpanded="true" />
-        <EntityTypeShape EntityType="GameCatalogueModel.Roles" Width="1.5" PointX="0.75" PointY="3.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="GameCatalogueModel.sysdiagrams" Width="1.5" PointX="0.75" PointY="7" IsExpanded="true" />
-        <EntityTypeShape EntityType="GameCatalogueModel.Tags" Width="1.5" PointX="9.75" PointY="7.25" IsExpanded="true" />
-        <EntityTypeShape EntityType="GameCatalogueModel.Users" Width="1.5" PointX="3" PointY="3.5" IsExpanded="true" />
+      <Diagram DiagramId="dbe1ff364cf645aab8ac82ded0d4e9c6" Name="Diagram1">
+        <EntityTypeShape EntityType="GameCatalogueModel.Collections" Width="1.5" PointX="5.25" PointY="4.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="GameCatalogueModel.Complaints" Width="1.5" PointX="9.75" PointY="4.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="GameCatalogueModel.DevelopmentStatuses" Width="1.5" PointX="5.25" PointY="1.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="GameCatalogueModel.Games" Width="1.5" PointX="7.5" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="GameCatalogueModel.PublicationStatuses" Width="1.5" PointX="5.25" PointY="8" IsExpanded="true" />
+        <EntityTypeShape EntityType="GameCatalogueModel.Publishers" Width="1.5" PointX="5.25" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="GameCatalogueModel.Reviews" Width="1.5" PointX="12.75" PointY="4.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="GameCatalogueModel.Roles" Width="1.5" PointX="0.75" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="GameCatalogueModel.sysdiagrams" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="GameCatalogueModel.Tags" Width="1.5" PointX="9.75" PointY="12.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="GameCatalogueModel.Users" Width="1.5" PointX="3" PointY="4.25" IsExpanded="true" />
         <AssociationConnector Association="GameCatalogueModel.FK_Collections_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="GameCatalogueModel.FK__Complaint__GameI__60A75C0F" ManuallyRouted="false" />
+        <AssociationConnector Association="GameCatalogueModel.FK__Complaint__Revie__619B8048" ManuallyRouted="false" />
+        <AssociationConnector Association="GameCatalogueModel.FK__Complaint__UserI__5FB337D6" ManuallyRouted="false" />
         <AssociationConnector Association="GameCatalogueModel.FK_Games_DevelopmentStatuses" ManuallyRouted="false" />
         <AssociationConnector Association="GameCatalogueModel.FK_Games_PublicationStatuses" ManuallyRouted="false" />
+        <AssociationConnector Association="GameCatalogueModel.FK_Games_Publishers" ManuallyRouted="false" />
         <AssociationConnector Association="GameCatalogueModel.FK_Reviews_Games" ManuallyRouted="false" />
         <AssociationConnector Association="GameCatalogueModel.FK_Reviews_Users" ManuallyRouted="false" />
         <AssociationConnector Association="GameCatalogueModel.FK_Users_Roles" ManuallyRouted="false" />

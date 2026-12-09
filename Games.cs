@@ -17,6 +17,7 @@ namespace GameCatalogue_KP
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public Games()
         {
+            this.Complaints = new HashSet<Complaints>();
             this.Reviews = new HashSet<Reviews>();
             this.Collections = new HashSet<Collections>();
             this.Tags = new HashSet<Tags>();
@@ -30,10 +31,12 @@ namespace GameCatalogue_KP
         public int PublisherID { get; set; }
         public string Cover { get; set; }
         public int PublicationStatusID { get; set; }
-        public int UserID { get; set; }
     
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Complaints> Complaints { get; set; }
         public virtual DevelopmentStatuses DevelopmentStatuses { get; set; }
         public virtual PublicationStatuses PublicationStatuses { get; set; }
+        public virtual Publishers Publishers { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Reviews> Reviews { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
