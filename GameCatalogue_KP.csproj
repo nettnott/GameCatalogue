@@ -89,6 +89,7 @@
     <Compile Include="Roles.cs">
       <DependentUpon>GameCatalogueDBModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="services\ImageService.cs" />
     <Compile Include="sysdiagrams.cs">
       <DependentUpon>GameCatalogueDBModel.tt</DependentUpon>
     </Compile>
@@ -257,7 +258,6 @@
     <Folder Include="db\" />
     <Folder Include="images\" />
     <Folder Include="resources\" />
-    <Folder Include="services\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="GameCatalogueDBModel.Context.tt">
